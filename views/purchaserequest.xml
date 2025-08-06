@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <odoo>
+
+        <record id="purchase_request_view_kanban" model="ir.ui.view">
+            <field name="name">purchase.request.view.kanban</field>
+            <field name="model">purchase.request</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <field name="name" />
+                            <field name="requester_id" />
+                            <field name="date_requested" />
+                            <field name="state" />
+                            <field name="lines_ids" />
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="purchaserequest_view_form" model="ir.ui.view">
+            <field name="name">purchaserequest.view.form</field>
+            <field name="model">purchase.request</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <sheet>
+                        <group>
+                            <field name="name" />
+                            <field name="requester_id" />
+                            <field name="date_requested" />
+                            <field name="state" />
+                            <field name="lines_ids" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record> 
+
+        <record id="action_purchasterequest" model="ir.actions.act_window">
+            <field name="name">Action Achat Personnel</field>
+            <field name="res_model">purchase.request</field>
+            <field name="view_mode">kanban,form</field>
+        </record>
+
+
+
+        <record id="purchaserequestline_view_form" model="ir.ui.view">
+            <field name="name">purchaserequestline.view.form</field>
+            <field name="model">purchase.request.line</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <sheet>
+                        <group>
+                            <field name="request_id" />
+                            <field name="product_id" />
+                            <field name="description" />
+                            <field name="quantity" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record> 
+
+        <record id="purchase_request_line_view_kanban" model="ir.ui.view">
+            <field name="name">purchaserequestlineviewkanban</field>
+            <field name="model">purchase.request.line</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <field name="request_id" />
+                            <field name="product_id" />
+                            <field name="description" />
+                            <field name="quantity" />
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="action_purchasterequest_line" model="ir.actions.act_window">
+            <field name="name">Action line des Achat Personnel</field>
+            <field name="res_model">purchase.request.line</field>
+            <field name="view_mode">kanban,form</field>
+        </record>
+
+        <menuitem
+            id="menu_purchasterequest_root"
+            name="Achatpersonnel"
+            sequence="10"/>
+
+            <menuitem
+                id="menu_purchasterequest_main"
+                name="MenuAchatPersonnel"
+                parent="menu_purchasterequest_root"
+                sequence="11"/>
+
+                    <menuitem 
+                        id="menu_purchasterequest_action" 
+                        name="Gérer les Achat Personnel" 
+                        parent="menu_purchasterequest_root" 
+                        action="action_purchasterequest"/>
+
+                    <menuitem 
+                        id="menu_purchasterequestline_action" 
+                        name="Gérer les lignes Achat Personnel" 
+                        parent="menu_purchasterequest_root" 
+                        action="action_purchasterequest_line"/>
+    
+
+                   
+
+    </odoo>
+
+
